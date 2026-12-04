@@ -1804,3 +1804,15 @@ form .invalid { border-color: #C62828 !important; background: #FFF1EE; animation
   /* kurangi jarak kosong di atas/bawah card */
   .block:has(> .container > .cta-strip) { padding: 2.5rem 0 3.5rem; }
 }
+/* Testimoni: jarak titik carousel ke card "Sudah coba Gooey Cookies?" */
+.car-dots {
+  margin-top: 1.4rem;
+  margin-bottom: 3.5rem;   /* ← jarak titik ke card CTA, ubah sesuai selera */
+}
+.car-dots + .cta-strip {
+  margin-top: 0;           /* supaya tidak dobel dengan margin-bottom di atas */
+}
+
+@media (max-width: 720px) {
+  .car-dots { margin-bottom: 2.5rem; }
+}
