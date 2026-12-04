@@ -1742,3 +1742,65 @@ form .invalid { border-color: #C62828 !important; background: #FFF1EE; animation
     letter-spacing: 0;
   }
 }
+/* =====================================================
+   FIX: CTA STRIP "Pesan cuma 4 langkah!" (taruh paling bawah)
+   ===================================================== */
+
+/* Desktop (default): maskot kiri, teks tengah, tombol kanan */
+.cta-strip {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2rem);
+  width: 100%;
+  margin: 0;                                   /* lebar & jarak samping ikut .container */
+  padding: clamp(1.2rem, 3vw, 1.6rem) clamp(1.3rem, 4vw, 2rem);
+  background: var(--peach);
+  border-radius: 28px;
+  text-align: left;
+}
+.cta-strip > div { flex: 1; min-width: 0; }
+.cta-strip h3 {
+  margin: 0 0 .25rem;
+  font-size: clamp(1.3rem, 2.6vw, 1.7rem);
+}
+.cta-strip p {
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(.92rem, 1.6vw, 1rem);
+  line-height: 1.5;
+}
+.cta-goo {
+  width: clamp(84px, 11vw, 110px);
+  height: auto;
+  flex-shrink: 0;
+}
+.cta-strip .btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* Tablet: tetap satu baris, ukuran menyesuaikan */
+@media (max-width: 900px) {
+  .cta-strip .btn { padding-left: 1.2rem; padding-right: 1.2rem; }
+}
+
+/* HP: tersusun vertikal & rata tengah */
+@media (max-width: 720px) {
+  .cta-strip {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: .9rem;
+    padding: 1.6rem 1.3rem;
+  }
+  .cta-goo { width: 100px; }
+  .cta-strip > div { flex: none; width: 100%; }
+  .cta-strip .btn {
+    width: 100%;
+    max-width: 280px;
+    justify-content: center;
+  }
+  /* kurangi jarak kosong di atas/bawah card */
+  .block:has(> .container > .cta-strip) { padding: 2.5rem 0 3.5rem; }
+}
