@@ -1816,3 +1816,14 @@ form .invalid { border-color: #C62828 !important; background: #FFF1EE; animation
 @media (max-width: 720px) {
   .car-dots { margin-bottom: 2.5rem; }
 }
+/* FAQ: jarak antara daftar pertanyaan dan card "Masih ada yang bikin penasaran?" */
+.faq-wrap .faq-list {
+  margin-bottom: 3rem;      /* ← ubah angka ini untuk mengatur jarak */
+}
+.faq-wrap .cta-strip {
+  margin-top: 0;            /* supaya tidak dobel dengan margin di atas */
+}
+
+@media (max-width: 720px) {
+  .faq-wrap .faq-list { margin-bottom: 2.2rem; }
+}
